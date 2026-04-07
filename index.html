@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyCart – Shop & Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Inter"','sans-serif'],display:['"Plus Jakarta Sans"','sans-serif']}}}}</script>
+<style>
+*{box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#020204;color:#fff;margin:0;overflow-x:hidden}
+.font-display{font-family:'Plus Jakarta Sans',sans-serif}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.text-gradient-cyan{background:linear-gradient(to right,#22d3ee,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glass{background:rgba(10,15,30,0.65);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 0 0 1px rgba(255,255,255,0.08),0 25px 50px -12px rgba(0,0,0,0.5)}
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,0.8),transparent);box-shadow:0 0 15px rgba(34,211,238,0.6)}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(30px);filter:blur(12px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.anim{animation:fadeUp 1s cubic-bezier(0.2,0.8,0.2,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+@keyframes cardUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.card-anim{animation:cardUp .6s cubic-bezier(0.2,0.8,0.2,1) both}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.float{animation:float 4s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:0}}@keyframes pulseD{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes toastIn{0%{opacity:0;transform:translateX(80px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(80px)}}
+@keyframes modalIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}.modal-anim{animation:modalIn .3s ease both}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}.shimmer{background:linear-gradient(90deg,#ef4444,#f87171,#ef4444);background-size:200% 100%;animation:shimmer 2s infinite}
+.nav-btn{transition:.3s;position:relative;overflow:hidden}.nav-btn::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:linear-gradient(90deg,#22d3ee,#3b82f6);transition:.3s;transform:translateX(-50%)}.nav-btn.active::after{width:80%}.nav-btn.active{color:#22d3ee!important;background:rgba(34,211,238,.08)}
+.btn{background:#0891b2;color:#fff;border:none;cursor:pointer;transition:.3s}.btn:hover{background:#06b6d4;box-shadow:0 0 20px rgba(34,211,238,.3)}.btn:active{transform:scale(.96)}
+.inp{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;color:#fff;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:.3s;-webkit-appearance:none}
+.inp:focus{border-color:rgba(34,211,238,.4);box-shadow:0 0 0 3px rgba(34,211,238,.08)}.inp option{background:#0a0f1e;color:#fff}
+.lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin-bottom:6px;display:block}
+.swap{width:36px;height:36px;border-radius:50%;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;color:#22d3ee;flex-shrink:0}.swap:hover{background:rgba(34,211,238,.2);transform:rotate(180deg)}
+.pbtn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#fff;cursor:pointer;transition:.2s;font-size:14px}.pbtn:hover{background:rgba(34,211,238,.15);border-color:rgba(34,211,238,.3)}
+.chip{padding:5px 14px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;transition:.2s;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#94a3b8}.chip.on{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.3);color:#22d3ee}
+.dep{padding:5px 12px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;transition:.2s;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#cbd5e1}.dep:hover{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.25);color:#22d3ee}
+.qk{padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;transition:.2s;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#94a3b8}.qk:hover{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.2);color:#22d3ee}
+.res{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px;transition:.3s}.res:hover{border-color:rgba(34,211,238,.2);transform:translateY(-2px)}
+.pcard{transition:.4s cubic-bezier(.2,.8,.2,1)}.pcard:hover{transform:translateY(-5px);box-shadow:0 0 0 1px rgba(34,211,238,.15),0 20px 40px -15px rgba(0,0,0,.6)}.pcard:hover img{transform:scale(1.06)}img{transition:transform .5s}
+.badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:100;opacity:0;pointer-events:none;transition:.3s}.ov.open{opacity:1;pointer-events:auto}
+.cpanel{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:90vw;z-index:101;transform:translateX(100%);transition:.4s cubic-bezier(.2,.8,.2,1)}.cpanel.open{transform:translateX(0)}
+.pd{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:700;background:linear-gradient(to right,#22d3ee,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec{display:none}.sec.on{display:block}
+.fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(37,99,235,.1))}
+@media(max-width:768px){.cpanel{width:100vw;max-width:100vw}.sgrid{grid-template-columns:1fr!important}.mapcol{display:none!important}.pgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}}
+@media(max-width:480px){.pgrid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+
+<div id="toasts" class="fixed top-20 right-4 z-[200] flex flex-col gap-3 pointer-events-none" style="max-width:350px"></div>
+<div style="position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(30,58,138,.2),transparent);filter:blur(80px);pointer-events:none"></div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 border-b border-white/5" style="background:rgba(3,5,8,.85);backdrop-filter:blur(24px)">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-3 anim"><div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:linear-gradient(135deg,#22d3ee,#2563eb)">🛍️</div><div><h1 class="font-display font-bold text-lg tracking-tight">EasyCart</h1><p class="text-[10px] text-slate-500 uppercase tracking-wider">Shop & Travel</p></div></div>
+  <nav class="hidden md:flex items-center gap-1 anim d1" id="navPc"></nav>
+  <button onclick="toggleCart()" class="relative p-2.5 rounded-xl border border-white/10 hover:border-cyan-500/30 transition-all anim d2"><i data-lucide="shopping-cart" class="w-5 h-5 text-slate-300"></i><div id="cbadge" class="badge shimmer" style="display:none">0</div></button>
+</div>
+<div class="md:hidden border-t border-white/5 px-2 py-2 flex gap-1 overflow-x-auto no-scrollbar" id="navMob"></div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8" id="mainArea"></main>
+
+<footer class="border-t border-white/5 mt-16 py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center"><p class="text-xs text-slate-600">© 2025 EasyCart</p></div></footer>
+
+<!-- CART -->
+<div id="cov" class="ov" onclick="toggleCart()"></div>
+<div id="cpan" class="cpanel glass border-l border-white/5 flex flex-col"><div class="glow-line"></div>
+<div class="p-5 border-b border-white/5 flex items-center justify-between"><div class="flex items-center gap-3"><i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i><h2 class="font-display font-bold text-base">Your Cart</h2><span id="ccnt" class="text-xs text-slate-500">(0)</span></div><button onclick="toggleCart()" class="p-2 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button></div>
+<div id="citems" class="flex-1 overflow-y-auto no-scrollbar p-5"><div id="cempty" class="flex flex-col items-center justify-center h-full text-center"><div class="w-16 h-16 rounded-xl bg-white/5 flex items-center justify-center mb-4 float"><i data-lucide="shopping-cart" class="w-7 h-7 text-slate-600"></i></div><p class="text-slate-500 text-sm">Cart is empty</p></div><div id="clist" class="flex flex-col gap-3"></div></div>
+<div id="cfoot" class="border-t border-white/5 p-5" style="display:none"><div class="flex justify-between mb-1 text-sm"><span class="text-slate-400">Subtotal</span><span id="csub" class="font-semibold">₹0</span></div><div class="flex justify-between mb-3 text-sm"><span class="text-slate-400">Tax (5%)</span><span id="ctxt" class="text-slate-500">₹0</span></div><div class="glow-line mb-3"></div><div class="flex justify-between mb-4"><span class="font-display font-bold text-base">Total</span><span id="ctot" class="font-display font-bold text-xl text-gradient-cyan">₹0</span></div><button onclick="checkout()" class="btn w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><i data-lucide="credit-card" class="w-4 h-4"></i> Checkout</button><button onclick="clearCart()" class="w-full py-2 mt-2 rounded-xl text-xs text-slate-500 hover:text-red-400 transition-all">Clear</button></div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="bmod" class="fixed inset-0 z-[300] flex items-center justify-center p-4" style="display:none">
+<div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeBk()"></div>
+<div class="modal-anim glass rounded-2xl max-w-lg w-full relative border border-white/10 max-h-[90vh] overflow-y-auto no-scrollbar">
+<div class="glow-line rounded-t-2xl absolute top-0 left-0 right-0"></div>
+<div class="p-5 border-b border-white/5 flex items-center justify-between sticky top-0 z-10" style="background:rgba(10,15,30,.95);backdrop-filter:blur(20px)"><div class="flex items-center gap-3"><span id="bem" class="text-xl">✈️</span><div><h3 id="bti" class="font-display font-bold text-base">Book</h3><p id="bro" class="text-xs text-slate-500"></p></div></div><button onclick="closeBk()" class="p-2 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex items-end gap-3"><div class="flex-1"><label class="lbl">From</label><select id="bfr" class="inp" onchange="calcBk()"></select></div><button class="swap mb-1" onclick="swBk()"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button><div class="flex-1"><label class="lbl">To</label><select id="bto" class="inp" onchange="calcBk()"></select></div></div>
+<div><label class="lbl">Date</label><input type="date" id="bdt" class="inp"></div>
+<div><label class="lbl">Passengers</label><div class="flex items-center gap-3 mt-1"><button class="pbtn" onclick="chPax(-1)">−</button><span id="bpx" class="text-lg font-bold w-8 text-center">1</span><button class="pbtn" onclick="chPax(1)">+</button><span class="text-xs text-slate-500 ml-1">Max 6</span></div></div>
+<div id="bcs"><label class="lbl" id="bcl">Class</label><div id="bch" class="flex flex-wrap gap-2 mt-1"></div></div>
+<div class="rounded-xl border border-white/5 p-4" style="background:rgba(255,255,255,.02)"><div class="flex justify-between mb-1 text-xs"><span class="text-slate-500">Base × <span id="bps">1</span></span><span id="bbb">₹0</span></div><div class="flex justify-between mb-1 text-xs"><span class="text-slate-500">Surcharge</span><span id="bsr" class="text-slate-400">₹0</span></div><div class="flex justify-between mb-2 text-xs"><span class="text-slate-500">Tax (5%)</span><span id="btx" class="text-slate-400">₹0</span></div><div class="glow-line mb-2"></div><div class="flex justify-between"><span class="font-display font-bold">Total</span><span id="btt" class="pd">₹0</span></div></div>
+<button class="btn w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2" onclick="addBk()"><i data-lucide="shopping-cart" class="w-4 h-4"></i> Add to Cart</button>
+</div></div></div>
+
+<!-- CHECKOUT MODAL -->
+<div id="cmod" class="fixed inset-0 z-[300] flex items-center justify-center p-4" style="display:none"><div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="document.getElementById('cmod').style.display='none'"></div><div class="modal-anim glass rounded-2xl p-8 max-w-sm w-full text-center relative border border-white/10"><div class="glow-line rounded-t-2xl absolute top-0 left-0 right-0"></div><div class="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5"><i data-lucide="check-circle-2" class="w-7 h-7 text-emerald-400"></i></div><h3 class="font-display font-bold text-xl mb-2">Order Placed!</h3><p id="modT" class="text-slate-500 text-xs mb-6"></p><button onclick="document.getElementById('cmod').style.display='none'" class="btn px-8 py-3 rounded-xl text-sm font-semibold">Done</button></div></div>
+
+<script>
+const C=['Hyderabad','Delhi','Mumbai','Chennai','Bangalore','Kolkata','Goa','Manali','Kerala','Pune','Jaipur','Kochi'];
+const P={Delhi:{x:320,y:55},Jaipur:{x:270,y:100},Mumbai:{x:170,y:195},Pune:{x:210,y:225},Goa:{x:210,y:260},Kerala:{x:215,y:285},Kochi:{x:235,y:278},Hyderabad:{x:330,y:215},Chennai:{x:385,y:245},Bangalore:{x:260,y:250},Kolkata:{x:470,y:165},Manali:{x:340,y:25}};
+const CL={flight:[{n:'Economy',e:0},{n:'Premium Eco',e:2000},{n:'Business',e:8000}],train:[{n:'Sleeper',e:0},{n:'3A AC',e:400},{n:'2A AC',e:900},{n:'1A AC',e:1500}],bus:[{n:'Seater',e:0},{n:'Semi-Sleeper',e:200},{n:'Sleeper',e:400}]};
+const TABS=[{id:'clothes',icon:'shirt',label:'Clothes'},{id:'flight',icon:'plane',label:'Flights'},{id:'train',icon:'train-front',label:'Trains'},{id:'bus',icon:'bus',label:'Buses'},{id:'trip',icon:'map-pin',label:'Trips'}];
+const EM={flight:'✈️',train:'🚆',bus:'🚌'};
+
+function dist(a,b){const k=[a,b].sort().join('-');const D={'Delhi-Mumbai':1200,'Delhi-Hyderabad':1500,'Delhi-Chennai':2100,'Delhi-Bangalore':2000,'Delhi-Kolkata':1500,'Delhi-Goa':1900,'Delhi-Pune':1400,'Delhi-Jaipur':280,'Delhi-Kerala':2500,'Delhi-Kochi':2500,'Delhi-Manali':520,'Mumbai-Chennai':1300,'Mumbai-Hyderabad':700,'Mumbai-Bangalore':980,'Mumbai-Kolkata':1900,'Mumbai-Goa':570,'Mumbai-Pune':150,'Mumbai-Jaipur':1100,'Mumbai-Kerala':1200,'Mumbai-Kochi':1200,'Mumbai-Manali':1700,'Hyderabad-Chennai':630,'Hyderabad-Bangalore':570,'Hyderabad-Kolkata':1500,'Hyderabad-Goa':650,'Hyderabad-Pune':560,'Hyderabad-Jaipur':1300,'Hyderabad-Kerala':900,'Hyderabad-Kochi':900,'Hyderabad-Manali':1600,'Chennai-Bangalore':350,'Chennai-Kolkata':1600,'Chennai-Goa':750,'Chennai-Pune':1100,'Chennai-Jaipur':2100,'Chennai-Kerala':600,'Chennai-Kochi':580,'Chennai-Manali':2500,'Bangalore-Kolkata':1800,'Bangalore-Goa':560,'Bangalore-Pune':840,'Bangalore-Jaipur':1800,'Bangalore-Kerala':400,'Bangalore-Kochi':380,'Bangalore-Manali':2300,'Kolkata-Goa':1800,'Kolkata-Pune':1700,'Kolkata-Jaipur':1500,'Kolkata-Kerala':2200,'Kolkata-Kochi':2200,'Kolkata-Manali':1800,'Goa-Pune':460,'Goa-Jaipur':1500,'Goa-Kerala':700,'Goa-Kochi':680,'Goa-Manali':2100,'Pune-Jaipur':1200,'Pune-Kerala':1100,'Pune-Kochi':1080,'Pune-Manali':1800,'Jaipur-Kerala':2200,'Jaipur-Kochi':2200,'Jaipur-Manali':500,'Kerala-Kochi':50,'Kerala-Manali':2600,'Kochi-Manali':2600};return D[k]||1000}
+
+function findRoutes(type,from,to){
+  if(from===to)return[];const d=dist(from,to),R=[];
+  if(type==='flight'){const p=Math.round(d*3.5+1500),h=(d/600|0),m=(d/600%1*60|0);
+    R.push({nm:'IndiGo Airlines',d,dur:h+'h '+m+'m',st:d>1500?1:0,base:p,cl:[{n:'Economy',e:0},{n:'Premium Eco',e:p*.3|0},{n:'Business',e:p*1.2|0}],dp:['06:00','09:30','14:00','18:30','22:00']});
+    R.push({nm:'SpiceJet',d,dur:h+'h '+(m+5<60?m+5:59)+'m',st:d>1200?1:0,base:p*.9|0,cl:[{n:'Economy',e:0},{n:'Premium Eco',e:p*.25|0}],dp:['07:15','11:00','16:30','20:45']});
+    R.push({nm:'Air India',d,dur:h+'h '+m+'m',st:d>1800?1:0,base:p*1.15|0,cl:[{n:'Economy',e:0},{n:'Business',e:p*1.3|0}],dp:['05:00','10:00','15:00','21:00']})}
+  if(type==='train'){const p=Math.round(d*.8+200),h=(d/70|0);
+    R.push({nm:d>1200?'Rajdhani Express':'Shatabdi Express',d,dur:h+'h',st:d/400|0,base:p,cl:[{n:'Sleeper',e:0},{n:'3A AC',e:p*.4|0},{n:'2A AC',e:p*.8|0}],dp:['06:00','14:00','22:00']});
+    R.push({nm:'Superfast Express',d,dur:(h*1.2|0)+'h',st:d/250|0,base:p*.7|0,cl:[{n:'Sleeper',e:0},{n:'3A AC',e:p*.35|0}],dp:['08:00','16:30','23:30']});
+    R.push({nm:'Express Train',d,dur:(h*1.5|0)+'h',st:d/150|0,base:p*.5|0,cl:[{n:'Sleeper',e:0}],dp:['05:30','12:00','19:00']})}
+  if(type==='bus'){const p=Math.round(d*.6+150),h=(d/50|0);
+    R.push({nm:'Volvo Multi-Axle AC',d,dur:h+'h',st:d/200|0,base:p*1.3|0,cl:[{n:'Semi-Sleeper',e:0},{n:'Sleeper',e:p*.3|0}],dp:['07:00','15:00','21:00','23:30']});
+    R.push({nm:'AC Sleeper',d,dur:h+'h',st:d/150|0,base:p,cl:[{n:'Seater',e:0},{n:'Sleeper',e:p*.25|0}],dp:['06:30','14:30','20:00','22:30']});
+    R.push({nm:'Non-AC Seater',d,dur:(h*1.15|0)+'h',st:d/120|0,base:p*.6|0,cl:[{n:'Seater',e:0}],dp:['05:00','11:00','17:00','23:00']})}
+  return R;
+}
+
+let cart=[],bkSt={};
+lucide.createIcons();
+
+// BUILD NAV
+function buildNav(){
+  const pc=document.getElementById('navPc'),mob=document.getElementById('navMob');
+  TABS.forEach((t,i)=>{const active=i===0?'active':'text-slate-400'+(i===0?'':'');
+    pc.innerHTML+=`<button class="nav-btn ${active} px-4 py-2 rounded-lg text-sm font-medium text-slate-300" data-s="${t.id}" onclick="go('${t.id}')"><span class="flex items-center gap-2"><i data-lucide="${t.icon}" class="w-4 h-4"></i> ${t.label}</span></button>`;
+    mob.innerHTML+=`<button class="nav-btn ${active} flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300" data-s="${t.id}" onclick="go('${t.id}')">${EM[t.id]||''} ${t.label}</button>`;
+  });lucide.createIcons();
+}
+
+// BUILD SECTIONS
+function buildSections(){
+  const m=document.getElementById('mainArea');
+  // Clothes
+  m.innerHTML+=`<div id="sec-clothes" class="sec on"><div class="mb-6 anim"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center"><i data-lucide="shirt" class="w-4 h-4 text-cyan-400"></i></div><h2 class="font-display text-2xl font-bold">Clothing</h2></div></div><div class="pgrid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">${[['Formal Shirt','👔','https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop',499],['Casual T-Shirt','👕','https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop',299],['Denim Pants','👖','https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop',799],['Elegant Dress','👗','https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=300&fit=crop',999]].map((c,i)=>`<div class="pcard glass rounded-2xl overflow-hidden card-anim d${i+1}"><div class="glow-line"></div><div class="overflow-hidden h-44 relative"><img src="${c[2]}" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=fb>${c[1]}</div>'"><div class="fb" style="display:none">${c[1]}</div></div><div class="p-4"><h3 class="font-display font-semibold text-sm mb-1">${c[0]}</h3><p class="text-slate-500 text-xs mb-3">Premium quality</p><div class="flex items-center justify-between"><span class="text-gradient-cyan font-bold text-lg">₹${c[3].toLocaleString()}</span><button class="btn px-4 py-2 rounded-lg text-xs font-semibold" onclick="addCart('${c[0]}',${c[3]},'','${c[1]}')">Buy</button></div></div></div>`).join('')}</div></div>`;
+
+  // Flight / Train / Bus - each with search
+  ['flight','train','bus'].forEach(type=>{
+    const qRoutes={flight:[['Hyderabad','Delhi'],['Chennai','Mumbai'],['Delhi','Goa'],['Bangalore','Kolkata']],train:[['Hyderabad','Delhi'],['Chennai','Mumbai'],['Delhi','Kolkata'],['Mumbai','Pune']],bus:[['Hyderabad','Bangalore'],['Delhi','Goa'],['Mumbai','Pune'],['Chennai','Bangalore']]};
+    const qHtml=qRoutes[type].map(r=>`<button class="qk" onclick="qf('${type}','${r[0]}','${r[1]}')">${r[0].slice(0,3)} → ${r[1].slice(0,3)}</button>`).join('');
+    m.innerHTML+=`<div id="sec-${type}" class="sec"><div class="mb-5 anim"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center"><i data-lucide="${TABS.find(t=>t.id===type).icon}" class="w-4 h-4 text-cyan-400"></i></div><h2 class="font-display text-2xl font-bold">${TABS.find(t=>t.id===type).label} ${EM[type]}</h2></div></div>
+    <div class="glass rounded-2xl p-5 mb-5 anim d1"><div class="glow-line -mx-5 -mt-5 mb-5"></div><div class="sgrid grid grid-cols-1 md:grid-cols-12 gap-3 items-end"><div class="md:col-span-3"><label class="lbl">From</label><select id="${type}-from" class="inp"></select></div><div class="md:col-span-1 flex justify-center"><button class="swap" onclick="sw('${type}-from','${type}-to')"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button></div><div class="md:col-span-3"><label class="lbl">To</label><select id="${type}-to" class="inp"></select></div><div class="md:col-span-2"><label class="lbl">Date</label><input type="date" id="${type}-date" class="inp"></div><div class="md:col-span-3"><button onclick="search('${type}')" class="btn w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"><i data-lucide="search" class="w-4 h-4"></i> Search ${TABS.find(t=>t.id===type).label}</button></div></div><div class="flex flex-wrap gap-2 mt-3"><span class="text-[10px] text-slate-600 uppercase tracking-wider leading-7">Quick:</span>${qHtml}</div></div>
+    <div id="${type}-init" class="anim d2"><div class="glass rounded-2xl p-10 text-center"><div class="glow-line -mx-10 -mt-10 mb-6"></div><div class="text-5xl mb-4 float">${EM[type]}</div><h3 class="font-display font-bold text-lg mb-1">Search ${TABS.find(t=>t.id===type).label}</h3><p class="text-slate-500 text-sm">Select cities & date above</p></div></div>
+    <div id="${type}-res" style="display:none"><div class="sgrid grid grid-cols-1 lg:grid-cols-12 gap-5"><div class="lg:col-span-4 mapcol"><div class="glass rounded-2xl p-4 sticky top-32"><div class="glow-line -mx-4 -mt-4 mb-3"></div><h4 class="font-display font-semibold text-xs mb-3 flex items-center gap-2"><i data-lucide="map" class="w-3 h-3 text-cyan-400"></i>Route</h4><svg id="${type}-map" viewBox="0 0 600 320" class="w-full"><ellipse cx="300" cy="160" rx="265" ry="130" fill="none" stroke="rgba(255,255,255,.03)" stroke-width="1"/><path id="${type}-line" d="" stroke="url(#g${type})" stroke-width="2.5" fill="none" stroke-dasharray="500" stroke-dashoffset="500"/><circle id="${type}-da" cx="0" cy="0" r="5" fill="#22d3ee" style="animation:pulseD 2s ease infinite"/><circle id="${type}-db" cx="0" cy="0" r="5" fill="#3b82f6" style="animation:pulseD 2s ease .5s infinite"/><text id="${type}-la" x="0" y="0" fill="#94a3b8" font-size="11" font-weight="600"></text><text id="${type}-lb" x="0" y="0" fill="#94a3b8" font-size="11" font-weight="600"></text><text id="${type}-di" x="300" y="310" fill="#475569" font-size="10" text-anchor="middle"></text><g id="${type}-od"></g><defs><linearGradient id="g${type}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs></svg><div class="mt-2 flex justify-between text-[10px] text-slate-500"><span id="${type}-ia"></span><span id="${type}-dd" class="text-cyan-400"></span><span id="${type}-ib"></span></div></div></div><div class="lg:col-span-8"><div class="flex items-center justify-between mb-3"><h4 class="font-display font-semibold text-xs flex items-center gap-2"><i data-lucide="list" class="w-3 h-3 text-cyan-400"></i>Results</h4><span id="${type}-cnt" class="text-xs text-slate-500"></span></div><div id="${type}-list" class="flex flex-col gap-4"></div></div></div></div></div>`;
+  });
+
+  // Trips
+  m.innerHTML+=`<div id="sec-trip" class="sec"><div class="mb-6 anim"><div class="flex items-center gap-3 mb-2"><div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i></div><h2 class="font-display text-2xl font-bold">Trips 🌍</h2></div></div><div class="pgrid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${[['Goa Beach','🏖️','3D/2N · Stay+Food',7000,'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500&h=320&fit=crop'],['Manali Escape','🏔️','5D/4N · All Inclusive',12000,'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=500&h=320&fit=crop'],['Kerala Backwaters','🌴','4D/3N · Houseboat',9500,'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=500&h=320&fit=crop']].map((t,i)=>`<div class="pcard glass rounded-2xl overflow-hidden card-anim d${i+1}"><div class="glow-line"></div><div class="overflow-hidden h-44 relative"><img src="${t[4]}" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=fb>${t[1]}</div>'"><div class="fb" style="display:none">${t[1]}</div></div><div class="p-5"><h3 class="font-display font-semibold text-base mb-1">${t[0]}</h3><p class="text-slate-500 text-xs mb-4">${t[2]}</p><div class="flex items-center justify-between"><span class="text-gradient-cyan font-bold text-2xl">₹${t[3].toLocaleString()}</span><button class="btn px-5 py-2.5 rounded-lg text-xs font-semibold" onclick="addCart('${t[0]} – ${t[2]}',${t[3]},'','${t[1]}')">Book</button></div></div></div>`).join('')}</div></div>`;
+
+  // Init dropdowns
+  const today=new Date().toISOString().split('T')[0];
+  const defaults={flight:['Hyderabad','Delhi'],train:['Hyderabad','Delhi'],bus:['Hyderabad','Bangalore']};
+  ['flight','train','bus'].forEach(t=>{
+    const f=document.getElementById(t+'-from'),to=document.getElementById(t+'-to'),dt=document.getElementById(t+'-date');
+    if(!f)return;C.forEach(c=>{f.innerHTML+=`<option value="${c}">${c}</option>`;to.innerHTML+=`<option value="${c}">${c}</option>`});
+    f.value=defaults[t][0];to.value=defaults[t][1];dt.value=today;dt.min=today;
+  });
+  lucide.createIcons();
+}
+
+// NAV
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById('sec-'+id).classList.add('on');document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.classList.add('text-slate-400')});document.querySelectorAll(`.nav-btn[data-s="${id}"]`).forEach(b=>{b.classList.add('active');b.classList.remove('text-slate-400')})}
+
+function sw(a,b){const f=document.getElementById(a),t=document.getElementById(b),v=f.value;f.value=t.value;t.value=v}
+function qf(type,from,to){document.getElementById(type+'-from').value=from;document.getElementById(type+'-to').value=to;go(type);setTimeout(()=>search(type),150)}
+
+// SEARCH
+function search(type){
+  const from=document.getElementById(type+'-from').value,to=document.getElementById(type+'-to').value,date=document.getElementById(type+'-date').value;
+  if(from===to){toast('Same city!','error');return}if(!date){toast('Pick a date','error');return}
+  const results=findRoutes(type,from,to);
+  document.getElementById(type+'-init').style.display='none';
+  document.getElementById(type+'-res').style.display='block';
+  drawMap(type,from,to);
+  renderRes(type,results,date);
+  lucide.createIcons();
+}
+
+function drawMap(type,from,to){
+  const a=P[from],b=P[to];if(!a||!b)return;
+  const s=id=>document.getElementById(type+'-'+id);
+  if(s('da')){s('da').setAttribute('cx',a.x);s('da').setAttribute('cy',a.y);s('db').setAttribute('cx',b.x);s('db').setAttribute('cy',b.y)}
+  if(s('la')){s('la').setAttribute('x',a.x-5);s('la').setAttribute('y',a.y-12);s('la').textContent=from;s('lb').setAttribute('x',b.x-5);s('lb').setAttribute('y',b.y-12);s('lb').textContent=to}
+  const mx=(a.x+b.x)/2,my=Math.min(a.y,b.y)-50,line=s('line');
+  if(line){line.setAttribute('d',`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);line.style.animation='none';line.offsetHeight;line.style.animation='dash 1.5s ease forwards'}
+  const d=dist(from,to);if(s('di'))s('di').textContent='≈ '+d+' km';if(s('ia'))s('ia').textContent=from;if(s('ib'))s('ib').textContent=to;if(s('dd'))s('dd').textContent='≈ '+d+' km';
+  const g=s('od');if(g){g.innerHTML='';C.forEach(c=>{if(c===from||c===to)return;const p=P[c];g.innerHTML+=`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="rgba(255,255,255,.12)"/><text x="${p.x}" y="${p.y-7}" fill="rgba(255,255,255,.18)" font-size="8" text-anchor="middle">${c}</text>`})}
+}
+
+function renderRes(type,results,date){
+  const cnt=document.getElementById(type+'-cnt'),list=document.getElementById(type+'-list');
+  if(cnt)cnt.textContent=results.length+' found';if(!list)return;list.innerHTML='';
+  results.forEach((r,i)=>{
+    const el=document.createElement('div');el.className='res card-anim';el.style.animationDelay=i*0.1+'s';
+    const deps=r.dp.map(d=>`<button class="dep" onclick="openBk('${type}','${r.nm.replace(/'/g,'')}',${r.base},'${EM[type]}','${d}')">${d}</button>`).join('');
+    el.innerHTML=`<div class="flex items-start justify-between mb-3"><div class="flex items-center gap-3"><span class="text-2xl">${EM[type]}</span><div><h4 class="font-display font-semibold text-sm">${r.nm}</h4><span class="text-[10px] text-slate-500">${type.charAt(0).toUpperCase()+type.slice(1)}</span></div></div><div class="text-right"><p class="text-gradient-cyan font-bold text-lg">₹${r.base.toLocaleString()}</p><p class="text-[10px] text-slate-600">per person</p></div></div><div class="flex items-center gap-4 text-xs text-slate-500 mb-3"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${r.dur}</span><span class="flex items-center gap-1"><i data-lucide="route" class="w-3 h-3"></i>${r.d} km</span><span>${r.st} stop${r.st!==1?'s':''}</span></div><div><p class="text-[10px] text-slate-600 font-semibold uppercase tracking-wider mb-2">Departure · ${date}</p><div class="flex flex-wrap gap-2">${deps}</div></div>`;
+    list.appendChild(el);
+  });
+  lucide.createIcons({nodes:[list]});
+}
+
+// BOOKING MODAL
+function openBk(type,name,base,emoji,dep){
+  const from=document.getElementById(type+'-from').value,to=document.getElementById(type+'-to').value,date=document.getElementById(type+'-date').value;
+  bkSt={type,from,to,base,emoji,pax:1,ci:0,dep,name};
+  document.getElementById('bti').textContent='Book '+type.charAt(0).toUpperCase()+type.slice(1)+' '+emoji;
+  document.getElementById('bem').textContent=emoji;
+  document.getElementById('bro').textContent=name+' · '+dep;
+  const fs=document.getElementById('bfr'),ts=document.getElementById('bto');fs.innerHTML='';ts.innerHTML='';
+  C.forEach(c=>{fs.innerHTML+=`<option value="${c}" ${c===from?'selected':''}>${c}</option>`;ts.innerHTML+=`<option value="${c}" ${c===to?'selected':''}>${c}</option>`});
+  document.getElementById('bdt').value=date;document.getElementById('bpx').textContent='1';
+  const cls=findRoutes(type,from,to).find(r=>r.nm===name)?.cl||[];
+  const cs=document.getElementById('bcs'),ch=document.getElementById('bch');
+  if(cls.length){cs.style.display='block';document.getElementById('bcl').textContent=type==='bus'?'Seat Type':'Class';ch.innerHTML='';
+    cls.forEach((cl,i)=>{const c=document.createElement('button');c.className='chip'+(i===0?' on':'');c.textContent=cl.n+(cl.e>0?' (+₹'+cl.e.toLocaleString()+')':'');c.onclick=()=>{bkSt.ci=i;document.querySelectorAll('#bch .chip').forEach((x,j)=>x.classList.toggle('on',j===i));calcBk()};ch.appendChild(c)});
+  }else cs.style.display='none';
+  document.getElementById('bmod').style.display='flex';document.body.style.overflow='hidden';calcBk();lucide.createIcons();
+}
+function closeBk(){document.getElementById('bmod').style.display='none';document.body.style.overflow=''}
+function swBk(){const f=document.getElementById('bfr'),t=document.getElementById('bto'),v=f.value;f.value=t.value;t.value=v;calcBk()}
+function chPax(d){bkSt.pax=Math.max(1,Math.min(6,bkSt.pax+d));document.getElementById('bpx').textContent=bkSt.pax;calcBk()}
+function calcBk(){
+  const cl=CL[bkSt.type],sur=cl?cl[bkSt.ci].e:0,base=bkSt.base,pax=bkSt.pax;
+  const bt=base*pax,st=sur*pax,sub=bt+st,tax=Math.round(sub*.05),total=sub+tax;
+  document.getElementById('bps').textContent=pax;document.getElementById('bbb').textContent='₹'+bt.toLocaleString();
+  document.getElementById('bsr').textContent='₹'+st.toLocaleString();document.getElementById('btx').textContent='₹'+tax.toLocaleString();
+  document.getElementById('btt').textContent='₹'+total.toLocaleString();
+  bkSt.from=document.getElementById('bfr').value;bkSt.to=document.getElementById('bto').value;
+}
+function addBk(){
+  const{from,to,pax,type,emoji,name,dep}=bkSt,date=document.getElementById('bdt').value;
+  const cl=CL[type],cn=cl?cl[bkSt.ci].n:'',sur=cl?cl[bkSt.ci].e:0,sub=(bkSt.base+sur)*pax,tax=Math.round(sub*.05),total=sub+tax;
+  if(!date){toast('Pick a date','error');return}if(from===to){toast('Same city!','error');return}
+  let n=type.charAt(0).toUpperCase()+type.slice(1)+': '+name;if(cn)n+=' ('+cn+')';n+=' · '+dep+' · '+date;
+  addCart(n,total,'',emoji);closeBk();toast(pax+' ticket'+(pax>1?'s':'')+' booked!','success');
+}
+
+// CART
+function addCart(n,p,img,em){const ex=cart.find(i=>i.n===n);if(ex)ex.q++;else cart.push({n,p,img,em,q:1});upCart()}
+function rmCart(i){cart.splice(i,1);upCart()}
+function chQty(i,d){cart[i].q+=d;if(cart[i].q<=0){rmCart(i);return}upCart()}
+function clearCart(){cart=[];upCart();toast('Cleared','info')}
+function upCart(){
+  const bd=document.getElementById('cbadge'),tot=cart.reduce((s,i)=>s+i.q,0),sub=cart.reduce((s,i)=>s+i.p*i.q,0),tax=Math.round(sub*.05),g=sub+tax;
+  bd.style.display=tot>0?'flex':'none';bd.textContent=tot;
+  document.getElementById('ccnt').textContent='('+tot+')';
+  document.getElementById('cempty').style.display=cart.length?'none':'flex';
+  document.getElementById('clist').style.display=cart.length?'flex':'none';
+  document.getElementById('cfoot').style.display=cart.length?'block':'none';
+  const list=document.getElementById('clist');list.innerHTML='';
+  cart.forEach((it,i)=>{
+    const el=document.createElement('div');el.className='flex items-center gap-3 p-3 rounded-xl border border-white/5 hover:border-white/10 transition-all';el.style.background='rgba(255,255,255,.02)';
+    el.innerHTML=`<div class="w-12 h-12 rounded-lg flex-shrink-0 fb" style="font-size:22px">${it.em||'📦'}</div><div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate" title="${it.n}">${it.n}</p><p class="text-xs text-slate-500 mt-0.5">₹${it.p.toLocaleString()} × ${it.q}</p><div class="flex items-center gap-2 mt-2"><button class="pbtn" onclick="chQty(${i},-1)">−</button><span class="text-xs font-semibold w-5 text-center">${it.q}</span><button class="pbtn" onclick="chQty(${i},1)">+</button></div></div><div class="flex flex-col items-end gap-2"><button onclick="rmCart(${i})" class="p-1 rounded-md hover:bg-red-500/10 transition-colors"><i data-lucide="trash-2" style="width:13px;height:13px;color:#f87171"></i></button><span class="text-sm font-bold text-gradient-cyan">₹${(it.p*it.q).toLocaleString()}</span></div>`;
+    list.appendChild(el)});
+  lucide.createIcons({nodes:[list]});
+  document.getElementById('csub').textContent='₹'+sub.toLocaleString();
+  document.getElementById('ctxt').textContent='₹'+tax.toLocaleString();
+  document.getElementById('ctot').textContent='₹'+g.toLocaleString();
+}
+function toggleCart(){const o=document.getElementById('cov'),p=document.getElementById('cpan'),op=p.classList.contains('open');if(op){o.classList.remove('open');p.classList.remove('open');document.body.style.overflow=''}else{o.classList.add('open');p.classList.add('open');document.body.style.overflow='hidden'}}
+function checkout(){if(!cart.length)return;const sub=cart.reduce((s,i)=>s+i.p*i.q,0),tax=Math.round(sub*.05),tot=cart.reduce((s,i)=>s+i.q,0);document.getElementById('modT').textContent=tot+' item'+(tot!==1?'s':'')+' · Total: ₹'+(sub+tax).toLocaleString();document.getElementById('cmod').style.display='flex';cart=[];upCart();toggleCart();lucide.createIcons()}
+
+// TOAST
+function toast(msg,type){const c=document.getElementById('toasts'),t=document.createElement('div');const cs={success:{bg:'rgba(16,185,129,.1)',bd:'rgba(52,211,153,.2)',ic:'check-circle-2',cl:'#34d399'},info:{bg:'rgba(34,211,238,.1)',bd:'rgba(34,211,238,.2)',ic:'info',cl:'#22d3ee'},error:{bg:'rgba(239,68,68,.1)',bd:'rgba(239,68,68,.2)',ic:'alert-circle',cl:'#f87171'}};const s=cs[type||'success'];t.style.cssText=`background:${s.bg};backdrop-filter:blur(20px);border:1px solid ${s.bd};border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;animation:toastIn .4s ease both;pointer-events:auto`;t.innerHTML=`<i data-lucide="${s.ic}" style="width:16px;height:16px;color:${s.cl};flex-shrink:0"></i><span style="font-size:13px;font-weight:500;color:#e2e8f0">${msg}</span>`;c.appendChild(t);lucide.createIcons({nodes:[t]});setTimeout(()=>{t.style.animation='toastOut .3s ease both';setTimeout(()=>t.remove(),300)},2500)}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('cmod').style.display='none';closeBk();if(document.getElementById('cpan').classList.contains('open'))toggleCart()}});
+
+// INIT
+buildNav();buildSections();
+</script>
+</body>
+</html>
